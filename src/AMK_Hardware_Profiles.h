@@ -33,6 +33,14 @@ enum AMK_BoardId : uint8_t {
     AMK_BOARD_SUNTON_S3_RGB_50,   // Sunton ESP32-8048S050 / Guition JC8048W550C 5.0" (ST7262 RGB, GT911, Direct GPIO BL 2)
     AMK_BOARD_ELECROW_ADVANCE_50, // Elecrow CrowPanel Advance 5.0" (ST7262 RGB, GT911, custom IO)
 
+    // Verified Measured Boards (Added in v1.8.3)
+    AMK_BOARD_LCDWIKI_E32R28T,    // LCDWIKI E32R28T 2.8" (ESP32-32E, ILI9341V, XPT2046 dedicated bus)
+    AMK_BOARD_LCDWIKI_E32R35T,    // LCDWIKI E32R35T 3.5" (ESP32-32E, ST7796, XPT2046 shared SPI)
+    AMK_BOARD_ELECROW_ROUND_128,  // Elecrow CrowPanel 1.28" Round (ESP32-C3, GC9A01, CST816S, PI4IOE5V6408)
+    AMK_BOARD_FREENOVE_FNK0104N,  // Freenove FNK0104N 3.5" (ESP32-S3, ST77922 QSPI, I2C touch 0x55)
+    AMK_BOARD_GUITION_JC3248W535, // Guition JC3248W535 3.5" (ESP32-S3, AXS15231B QSPI + I2C touch)
+    AMK_BOARD_ELECROW_CROW70,     // Elecrow CrowPanel 7.0" (ESP32-S3, ST7262 RGB 800x480, GT911)
+
     AMK_BOARD_COUNT
 };
 
@@ -214,6 +222,54 @@ static const AMK_BoardProfile s_amk_board_profiles[] = {
         39, 42, 41, 40, -1, -1, -1,
         15, 16, -1, -1, -1,
         "Elecrow CrowPanel Advance 5.0in: ST7262 Parallel RGB, GT911 on I2C (SDA 15, SCL 16)"
+    },
+    // 19: LCDWIKI E32R28T 2.8" (ESP32-32E, measured)
+    {
+        AMK_BOARD_LCDWIKI_E32R28T, "LCDWIKI E32R28T 2.8\"", "ESP32", "ILI9341V",
+        240, 320, 2.8f, "XPT2046", false,
+        14, 13, -1, 15, 2, -1, 21,
+        33, 36, 22, 4, 34,
+        "LCDWIKI E32R28T 2.8in (ESP32-32E): Dedicated touch bus (25/32/39/33/36), Red LED 22, FM8002E amp EN 4"
+    },
+    // 20: LCDWIKI E32R35T 3.5" (ESP32-32E, measured)
+    {
+        AMK_BOARD_LCDWIKI_E32R35T, "LCDWIKI E32R35T 3.5\"", "ESP32", "ST7796",
+        320, 480, 3.5f, "XPT2046", false,
+        14, 13, 12, 15, 2, -1, 27,
+        33, 36, 22, 4, 34,
+        "LCDWIKI E32R35T 3.5in (ESP32-32E): Shared HSPI touch, BL 27, Red LED 22, FM8002E amp EN 4"
+    },
+    // 21: Elecrow CrowPanel 1.28" Round (ESP32-C3, measured)
+    {
+        AMK_BOARD_ELECROW_ROUND_128, "Elecrow CrowPanel 1.28\" Round", "ESP32-C3", "GC9A01",
+        240, 240, 1.28f, "CST816S", true,
+        6, 7, -1, 10, 2, -1, -1,
+        4, 5, -1, -1, -1,
+        "CrowPanel 1.28in Round: GC9A01 240x240, CST816S (0x15), PI4IOE5V6408 expander (0x43) for BL/RST"
+    },
+    // 22: Freenove FNK0104N 3.5" (ESP32-S3 QSPI, measured)
+    {
+        AMK_BOARD_FREENOVE_FNK0104N, "Freenove FNK0104N 3.5\"", "ESP32-S3", "ST77922",
+        320, 480, 3.5f, "ST77922", true,
+        12, 11, 13, 10, -1, -1, 41,
+        38, 39, 40, -1, -1,
+        "Freenove FNK0104N 3.5in: ST77922 QSPI (D0:11 D1:13 D2:14 D3:9), I2C touch 0x55 (SDA 38, SCL 39), WS2812 40"
+    },
+    // 23: Guition JC3248W535 3.5" (ESP32-S3 QSPI, measured)
+    {
+        AMK_BOARD_GUITION_JC3248W535, "Guition JC3248W535 3.5\"", "ESP32-S3", "AXS15231B",
+        320, 480, 3.5f, "AXS15231B", true,
+        47, 21, 48, 45, -1, -1, 1,
+        4, 8, -1, -1, -1,
+        "Guition JC3248W535 3.5in: AXS15231B QSPI (D0:21 D1:48 D2:40 D3:39), BL 1, I2C touch (SDA 4, SCL 8, INT 3)"
+    },
+    // 24: Elecrow CrowPanel 7.0" RGB (ESP32-S3, measured)
+    {
+        AMK_BOARD_ELECROW_CROW70, "Elecrow CrowPanel 7.0\" (DIS08070H)", "ESP32-S3", "ST7262",
+        800, 480, 7.0f, "GT911", true,
+        0, 41, 40, 39, -1, -1, 2,
+        19, 20, -1, -1, -1,
+        "CrowPanel 7.0in V3.0: 16-bit RGB (PCLK 0, DE 41, VSYNC 40, HSYNC 39), BL 2, GT911 (SDA 19, SCL 20)"
     }
 };
 

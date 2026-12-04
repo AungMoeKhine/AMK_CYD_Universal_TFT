@@ -1,7 +1,7 @@
 ﻿# AMK_CYD_Universal_TFT
 
 [![Arduino Compatible](https://img.shields.io/badge/Arduino-Compatible-00979C.svg?style=flat-square&logo=arduino)](https://www.arduino.cc/)
-[![Release](https://img.shields.io/badge/Release-v1.8.2-blue.svg?style=flat-square)](https://github.com/aungmoekhine/AMK_CYD_Universal_TFT/releases)
+[![Release](https://img.shields.io/badge/Release-v1.8.3-blue.svg?style=flat-square)](https://github.com/aungmoekhine/AMK_CYD_Universal_TFT/releases)
 [![ESP32 Core](https://img.shields.io/badge/ESP32-v2.x%20%7C%20v3.x-E7352C.svg?style=flat-square&logo=espressif)](https://github.com/espressif/arduino-esp32)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 [![Hardware](https://img.shields.io/badge/CYD%20%2B%20S3%20RGB-2.4%22%20to%207.0%22-brightgreen.svg?style=flat-square)](https://github.com/aungmoekhine/AMK_CYD_Universal_TFT)
@@ -31,6 +31,15 @@ The popular **ESP32 Cheap Yellow Display (CYD)** boards are incredible value for
 ---
 
 ## 🚀 Key Features
+
+* 🧩 **Expanded Verified (Measured) Hardware Profiles Database [NEW in v1.8.3]**:
+  * Added **6 hardware-verified (`measured`) board profiles** to `AMK_Hardware_Profiles.h` without altering any existing verified color tables or MADCTL mappings:
+    * **LCDWIKI E32R28T (2.8" ESP32-32E, ILI9341V, XPT2046)**
+    * **LCDWIKI E32R35T (3.5" ESP32-32E, ST7796, XPT2046)**
+    * **Elecrow CrowPanel 1.28" Round (ESP32-C3, GC9A01 240x240, CST816S + PI4IOE5V6408)**
+    * **Freenove FNK0104N (3.5" ESP32-S3, ST77922 QSPI, I2C touch)**
+    * **Guition JC3248W535 (3.5" ESP32-S3, AXS15231B QSPI + I2C touch)**
+    * **Elecrow CrowPanel 7.0" DIS08070H (ESP32-S3, ST7262 RGB 800x480, GT911)**
 
 * 🛡️ **ESP-IDF 6.0 (Arduino Core 4.0.0) Compatibility, Custom Setup Fix & CI Verification [NEW in v1.8.2]**:
   * **ESP-IDF 6.0 / Arduino Core 4.0.0 Ready**: Updated `chipguy_S3_RGB_display` for ESP-IDF 6.0 (`in_color_format` / `out_color_format`, `dma_burst_size`, and explicit `gpio_num_t` pin casts).
