@@ -820,6 +820,18 @@ Examples are grouped into six progressive folders inside `examples/` (and under 
 
 ## 📝 Release History & Changelog
 
+### v1.8.3 (Expanded Verified Hardware Profiles Database)
+* 🧩 **6 Hardware-Verified (`measured`) Board Profiles Added (`src/AMK_Hardware_Profiles.h`)**:
+  * Added 6 verified board profiles without altering any existing verified color tables or MADCTL mappings:
+    * **LCDWIKI E32R28T**: 2.8" ESP32-32E (`ILI9341V`, `XPT2046` dedicated bus)
+    * **LCDWIKI E32R35T**: 3.5" ESP32-32E (`ST7796`, `XPT2046` shared SPI)
+    * **Elecrow CrowPanel 1.28" Round**: ESP32-C3 (`GC9A01` 240x240, `CST816S` + `PI4IOE5V6408`)
+    * **Freenove FNK0104N**: 3.5" ESP32-S3 (`ST77922` QSPI, I2C touch)
+    * **Guition JC3248W535**: 3.5" ESP32-S3 (`AXS15231B` QSPI + I2C touch)
+    * **Elecrow CrowPanel 7.0" DIS08070H**: ESP32-S3 (`ST7262` RGB 800x480, `GT911`)
+* 📦 **Package Metadata Updated (`library.properties`, `library.json`, `README.md`)**:
+  * Bumped library release version to `v1.8.3`.
+
 ### v1.8.2 (ESP-IDF 6.0 / Arduino Core 4.0.0 Compatibility, Custom Setup Fix & CI Verification)
 * ⚡ **ESP-IDF 6.0 (Arduino ESP32 Core 4.0.0) RGB Display Compatibility (`chipguy_S3_RGB_display.cpp`)**:
   * Updated `esp_lcd_rgb_panel_config_t` initialization with `#if ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(6, 0, 0)` to use `.in_color_format = LCD_COLOR_FMT_RGB565`, `.out_color_format = LCD_COLOR_FMT_RGB565`, and `.dma_burst_size = 64`, plus explicit `gpio_num_t` / `GPIO_NUM_NC` casts for all RGB panel pins.
